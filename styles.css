@@ -113,6 +113,8 @@ a { color: inherit; text-decoration: none; }
 
 /* Projects */
 .projects h2, .about h2, .contact h2 { font-size: 28px; margin: 0 0 18px; }
+/* updated to include Certificates */
+.certificates h2 { font-size: 28px; margin: 0 0 18px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
 .project-card img { aspect-ratio: 4/3; object-fit: cover; }
