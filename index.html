@@ -18,11 +18,10 @@
 			<button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 			<ul class="nav-links" data-collapsible>
 				<li><a href="#home" class="nav-link active">Home</a></li>
-				<li><a href="#about" class="nav-link">About Us</a></li>
+				<li><a href="#about" class="nav-link">About me</a></li>
 				<li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#certificates" class="nav-link">Certificates</a></li>
 				<li class="nav-cta"><a href="#contact" class="btn contact">Contact</a></li>
-				<li><button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button></li>
 			</ul>
 		</nav>
 	</header>
@@ -51,71 +50,43 @@
 			<div class="container grid-2">
 				<div>
 					<h2>About Me</h2>
-					<p>Passionate Frontend Developer with a focus on accessibility, performance, and clean design. I enjoy turning complex problems into simple, beautiful, and intuitive interfaces.</p>
+					<p>
+					  I’m a Computer Science Engineering student with a passion for technology, problem-solving, and building impactful solutions. 
+					  I’m currently exploring Cloud Computing (AWS, GCP), DevOps, Flutter, and Java, while also sharpening my skills in agentic AI and project management. 
+					  I enjoy creating apps and practicing my skills in DevOps and AI that improve everyday life.
+					</p>
 					<ul class="skills">
-						<li>HTML5</li>
-						<li>CSS3 / Sass</li>
-						<li>JavaScript / TypeScript</li>
-						<li>React / Next.js</li>
-						<li>Node.js</li>
-						<li>Accessibility (WCAG)</li>
+					  <li>Java</li>
+					  <li>Cloud Platforms (AWS, GCP)</li>
+					  <li>DevOps (Docker, Kubernetes, CI/CD)</li>
+					  <li>Flutter</li>
+					  <li>Agentic AI</li>
+					  <li>Project Management & Leadership</li>
 					</ul>
-				</div>
+				  </div>
+				  
 				<div class="about-card">
-					<img src="https://picsum.photos/seed/profile/560/560" alt="Profile portrait" class="avatar" />
-					<div class="about-meta">
-						<div>
-							<h3>Based in</h3>
-							<p>Your City, Country</p>
-						</div>
-						<div>
-							<h3>Experience</h3>
-							<p>7+ years</p>
-						</div>
-						<div>
-							<h3>Open to</h3>
-							<p>Full-time, Freelance</p>
-						</div>
-					</div>
+					<img src="images/devops.png" alt="Profile portrait" class="avatar" />
+					
 				</div>
 			</div>
 		</section>
 
-		<section id="projects" class="section projects">
+		<section id="projects" class="section projects" data-github-username="ChethanRaj13">
 			<div class="container">
-				<h2>Services</h2>
-				<div class="project-grid">
-					<article class="project-card">
-						<img src="https://picsum.photos/seed/p1/800/600" alt="Project screenshot" />
-						<div class="project-content">
-							<h3>UI/UX Design</h3>
-							<p>Delightful, accessible, and conversion-oriented interfaces for web and mobile.</p>
-							<div class="tags">
-								<span>Wireframes</span><span>Prototyping</span><span>Design Systems</span>
-							</div>
-						</div>
-					</article>
-					<article class="project-card">
-						<img src="https://picsum.photos/seed/p2/800/600" alt="Project screenshot" />
-						<div class="project-content">
-							<h3>Frontend Dev</h3>
-							<p>Responsive, performant sites with semantic HTML, modern CSS, and JS.</p>
-							<div class="tags">
-								<span>React</span><span>TypeScript</span>
-							</div>
-						</div>
-					</article>
-					<article class="project-card">
-						<img src="https://picsum.photos/seed/p3/800/600" alt="Project screenshot" />
-						<div class="project-content">
-							<h3>Branding</h3>
-							<p>Visual identity and assets to elevate your digital presence.</p>
-							<div class="tags">
-								<span>Logo</span><span>Guidelines</span>
-							</div>
-						</div>
-					</article>
+				<div class="projects-header">
+					<h2>Projects</h2>
+ 					<div class="carousel-controls" aria-label="Project carousel controls">
+						<button class="btn tertiary carousel-prev" aria-label="Scroll left">◀</button>
+						<button class="btn tertiary carousel-next" aria-label="Scroll right">▶</button>
+					</div>
 				</div>
+				<div class="projects-carousel">
+					<div class="projects-track" id="projects-track" aria-live="polite">
+						<!-- Project cards will be injected here by script.js -->
+					</div>
+				</div>
+				<p class="projects-hint">Connect to GitHub by replacing <code>YOUR_GITHUB_USERNAME</code> on the projects section.</p>
 			</div>
 		</section>
 
@@ -124,7 +95,7 @@
 				<h2>Certificates</h2>
 				<div class="project-grid">
 					<article class="project-card">
-						<img src="https://picsum.photos/seed/c1/800/600" alt="Certificate preview" />
+						<img src="https://picsum.photos/seed/c1/200/100" alt="Certificate preview" />
 						<div class="project-content">
 							<h3>Google UX Design</h3>
 							<p>Professional Certificate covering end‑to‑end UX process.</p>

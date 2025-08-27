@@ -1,3 +1,4 @@
+<!-- Reverted custom project images section -->
 # Portfolio Website
 
 A modern, responsive, and accessible personal portfolio website. Built with vanilla HTML/CSS/JS.

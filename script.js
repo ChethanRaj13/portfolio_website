@@ -3,24 +3,26 @@
 	const navToggle = document.querySelector('.nav-toggle');
 	const navLinks = document.querySelector('.nav-links');
 	const themeToggle = document.querySelector('.theme-toggle');
+	const projectsSection = document.getElementById('projects');
+	const projectsTrack = document.getElementById('projects-track');
 	const yearEl = document.getElementById('year');
 
-	// Persisted theme
+	// Persisted theme (guard if button missing)
 	const savedTheme = localStorage.getItem('theme');
 	if (savedTheme === 'dark') {
 		root.classList.add('dark');
-		themeToggle.textContent = '🌞';
 	} else {
 		root.classList.remove('dark');
-		themeToggle.textContent = '🌙';
 	}
-
-	// Theme toggle
-	themeToggle.addEventListener('click', () => {
-		const isDark = root.classList.toggle('dark');
-		localStorage.setItem('theme', isDark ? 'dark' : 'light');
-		themeToggle.textContent = isDark ? '🌞' : '🌙';
-	});
+	if (themeToggle) {
+		themeToggle.textContent = savedTheme === 'dark' ? '🌞' : '🌙';
+		// Theme toggle
+		themeToggle.addEventListener('click', () => {
+			const isDark = root.classList.toggle('dark');
+			localStorage.setItem('theme', isDark ? 'dark' : 'light');
+			themeToggle.textContent = isDark ? '🌞' : '🌙';
+		});
+	}
 
 	// Mobile nav toggle
 	navToggle.addEventListener('click', () => {
@@ -65,4 +67,99 @@
 
 	// Year
 	if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+	// Projects: Fetch from GitHub and render horizontally scrollable cards
+	async function fetchGithubRepos(username) {
+		const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`;
+		const res = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } });
+		if (!res.ok) throw new Error('Failed to load GitHub repositories');
+		return res.json();
+	}
+
+
+
+
+	function createProjectCard(repo) {
+		const article = document.createElement('article');
+		article.className = 'project-card';
+		const img = document.createElement('img');
+		img.alt = 'Project screenshot';
+		img.src = `https://opengraph.githubassets.com/1/${repo.owner.login}/${repo.name}`;
+		const content = document.createElement('div');
+		content.className = 'project-content';
+		const h3 = document.createElement('h3');
+		h3.textContent = repo.name;
+		const p = document.createElement('p');
+		p.textContent = repo.description || 'No description provided.';
+		const tags = document.createElement('div');
+		tags.className = 'tags';
+		if (repo.language) {
+			const lang = document.createElement('span');
+			lang.textContent = repo.language;
+			tags.appendChild(lang);
+		}
+		const actions = document.createElement('div');
+		actions.className = 'actions';
+		const viewBtn = document.createElement('a');
+		viewBtn.className = 'btn secondary';
+		viewBtn.href = repo.html_url;
+		viewBtn.target = '_blank';
+		viewBtn.rel = 'noopener noreferrer';
+		viewBtn.textContent = 'View on GitHub';
+		actions.appendChild(viewBtn);
+		if (repo.homepage) {
+			const liveBtn = document.createElement('a');
+			liveBtn.className = 'btn primary';
+			liveBtn.href = repo.homepage.startsWith('http') ? repo.homepage : `https://${repo.homepage}`;
+			liveBtn.target = '_blank';
+			liveBtn.rel = 'noopener noreferrer';
+			liveBtn.textContent = 'Live Demo';
+			actions.appendChild(liveBtn);
+		}
+
+		content.appendChild(h3);
+		content.appendChild(p);
+		content.appendChild(tags);
+		content.appendChild(actions);
+		article.appendChild(img);
+		article.appendChild(content);
+		return article;
+	}
+
+	async function initProjects() {
+		if (!projectsSection || !projectsTrack) return;
+		const username = projectsSection.getAttribute('data-github-username');
+		if (!username || username === 'YOUR_GITHUB_USERNAME') return;
+		projectsTrack.innerHTML = '';
+		try {
+			const repos = await fetchGithubRepos(username);
+			const filtered = repos
+				.filter(r => !r.fork)
+				.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+				.slice(0, 30);
+			for (const repo of filtered) {
+				projectsTrack.appendChild(createProjectCard(repo));
+			}
+			const hint = document.querySelector('.projects-hint');
+			if (hint) hint.style.display = 'none';
+		} catch (err) {
+			const errorMsg = document.createElement('p');
+			errorMsg.textContent = 'Unable to load GitHub projects right now.';
+			projectsTrack.appendChild(errorMsg);
+		}
+
+		const prev = document.querySelector('.carousel-prev');
+		const next = document.querySelector('.carousel-next');
+		const scrollAmount = () => Math.max(projectsTrack.clientWidth * 0.9, 280);
+		if (prev && next) {
+			prev.addEventListener('click', () => {
+				projectsTrack.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+			});
+			next.addEventListener('click', () => {
+				projectsTrack.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+			});
+		}
+	}
+
+	initProjects();
 })(); 
