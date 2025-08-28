@@ -1,3 +1,19 @@
+## Add Google Skill Boost badges
+
+Create `certificates.json` in the project root with your badges:
+
+```json
+[
+  {
+    "title": "Google Cloud Essentials",
+    "issuer": "Google Skill Boost",
+    "image": "images/certificates/gcloud-essentials.png",
+    "url": "https://www.cloudskillsboost.google/public_profiles/your_profile/badges/12345"
+  }
+]
+```
+
+Image can be a local path under `images/certificates/` or any HTTPS URL. Each item is rendered automatically in the Certificates section with a “View Badge” link.
 <!-- Reverted custom project images section -->
 # Portfolio Website
 
